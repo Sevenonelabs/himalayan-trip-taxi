@@ -1,0 +1,182 @@
+@import 'tailwindcss';
+
+/*
+  Himalayan Trip & Taxi design tokens. A white page with mist-grey panels,
+  near-black ink, and a deep pine green taken from the pine forests. Display
+  type is EB Garamond set in capitals; everything else is Inter.
+  Every token here is listed on /styleguide.
+*/
+@theme {
+  --font-display: 'EB Garamond', 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --color-paper: #ffffff;
+  --color-mist: #f6f6f4;
+  --color-mist-2: #ecece8;
+  --color-line: #e4e4df;
+  --color-line-strong: #c9cac4;
+  --color-ink: #121412;
+  --color-ink-2: #000000;
+  --color-body: #3b3e3c;
+  --color-muted: #5f6460;
+  --color-pine: #12332b;
+  --color-pine-2: #1b4539;
+  --color-pine-3: #0c241e;
+  --color-moss: #1f6a50;
+  --color-moss-2: #175641;
+  --color-moss-soft: #e5efe9;
+  --color-snow: #f4f1ea;
+  --color-success: #1f6a50;
+  --color-success-soft: #e5efe9;
+  --color-danger: #b03a2e;
+  --color-danger-soft: #f9e6e3;
+  --color-scrim: #0b1512;
+
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  --shadow-card: 0 1px 2px rgb(18 20 18 / 0.05), 0 12px 32px -16px rgb(18 20 18 / 0.18);
+  --shadow-polaroid: 0 2px 4px rgb(18 20 18 / 0.08), 0 18px 36px -14px rgb(18 20 18 / 0.35);
+  --shadow-lift: 0 2px 6px rgb(18 20 18 / 0.08), 0 28px 60px -22px rgb(18 20 18 / 0.38);
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 160ms;
+  --duration-base: 320ms;
+  --duration-slow: 800ms;
+
+  --animate-rise: rise 1s var(--ease-out-soft) both;
+  --animate-settle: settle 2.6s var(--ease-out-soft) both;
+  --animate-fade-in: fade-in 0.4s var(--ease-out-soft) both;
+  --animate-shimmer: shimmer 1.4s linear infinite;
+  --animate-breathe: breathe 6s ease-in-out infinite;
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes settle {
+    from { transform: scale(1.08); }
+    to { transform: scale(1); }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes shimmer {
+    from { background-position: -200% 0; }
+    to { background-position: 200% 0; }
+  }
+  @keyframes breathe {
+    0%, 100% { transform: scale(1); opacity: 0.55; }
+    50% { transform: scale(1.35); opacity: 0.15; }
+  }
+}
+
+/*
+  State variants used by every interactive component. Each also matches a
+  data-force attribute so /styleguide can pin a real component in a state.
+*/
+@custom-variant hov (&:hover, &[data-force~='hover']);
+@custom-variant pressed (&:active, &[data-force~='pressed']);
+@custom-variant focused (&:focus, &[data-force~='focus']);
+@custom-variant group-hov (:where(.group):hover &, :where(.group)[data-force~='hover'] &);
+
+@layer base {
+  * {
+    corner-shape: squircle;
+  }
+  .round {
+    corner-shape: round;
+  }
+  html {
+    background-color: var(--color-paper);
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-body);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+  h1, h2, h3, h4 {
+    color: var(--color-ink);
+    text-wrap: balance;
+  }
+  ::selection {
+    background: var(--color-moss-soft);
+    color: var(--color-pine);
+  }
+  button, input, select, textarea {
+    font: inherit;
+    color: inherit;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-moss);
+    outline-offset: 3px;
+  }
+  [data-force~='focus'] {
+    outline: 2px solid var(--color-moss);
+    outline-offset: 3px;
+  }
+  .on-dark:focus-visible,
+  .on-dark[data-force~='focus'],
+  .on-dark :focus-visible {
+    outline-color: #fff;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Capitalised Garamond used for every headline. */
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 0.98;
+}
+
+/* Small tracked label above a headline. */
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--color-moss);
+}
+
+@utility skeleton {
+  background: linear-gradient(90deg, var(--color-mist-2) 0%, var(--color-mist) 50%, var(--color-mist-2) 100%);
+  background-size: 200% 100%;
+  animation: var(--animate-shimmer);
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+/* Inline text link in the moss green, underlined on hover. */
+@utility text-link {
+  color: var(--color-moss);
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  transition: text-decoration-color var(--duration-fast);
+  &:hover, &[data-force~='hover'] {
+    text-decoration-color: currentColor;
+  }
+}
