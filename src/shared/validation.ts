@@ -1,7 +1,7 @@
 // Validation shared by the forms (instant feedback) and the Worker (the
 // authority). Each validator returns a map of field -> message; empty = valid.
-import { ADD_ONS, CONTACT_TOPICS, RETREATS, ROOMS, type Retreat } from '../data'
-import { arrivalsFor, QUIET_DISCOUNT } from './dates'
+import { ADD_ONS, CONTACT_TOPICS, RETREATS, ROOMS, type Retreat } from '../data.js'
+import { arrivalsFor, QUIET_DISCOUNT } from './dates.js'
 
 export type FieldErrors = Record<string, string>
 

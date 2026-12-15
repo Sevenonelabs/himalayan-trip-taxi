@@ -1,8 +1,8 @@
 import { Hono } from 'hono'
 
-import { RETREATS } from '../data'
-import { arrivalsFor } from '../shared/dates'
-import { quote, validateBooking, validateEnquiry, validateSubscribe, type FieldErrors } from '../shared/validation'
+import { RETREATS } from '../data.js'
+import { arrivalsFor } from '../shared/dates.js'
+import { quote, validateBooking, validateEnquiry, validateSubscribe, type FieldErrors } from '../shared/validation.js'
 
 // The Worker in front of the static site. The form routes validate input and
 // return a reference; connect them to email, a booking system or a D1 table to
